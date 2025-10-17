@@ -1,0 +1,86 @@
+# Node.js dependencies (anywhere in the project)
+**/node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+package-lock.json
+
+# WhatsApp Web.js session data (anywhere in the project)
+**/.wwebjs_auth/
+**/.wwebjs_cache/
+**/wwebjs_auth/
+**/wwebjs_cache/
+**/session/
+**/*.session
+**/LocalStorage/
+**/IndexedDB/
+
+# Billing data (optional - uncomment if you don't want to track billing data)
+# mikhmon/billing/data/
+# mikhmon/billing/data/*.json
+
+# PHP temporary files
+*.tmp
+*.temp
+*.log
+
+# OS generated files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+*~
+
+# IDE files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# PHP composer
+vendor/
+composer.lock
+
+# Environment files
+.env
+.env.local
+.env.*.local
+
+# Backup files
+*.bak
+*.backup
+*.old
+
+# Cache and temporary directories
+cache/
+tmp/
+temp/
+
+# Windows specific
+desktop.ini
+$RECYCLE.BIN/
+
+# Linux specific
+*~
+.fuse_hidden*
+.directory
+.Trash-*
+
+# macOS specific
+.AppleDouble
+.LSOverride
+Icon
+.DocumentRevisions-V100
+.fseventsd
+.TemporaryItems
+.VolumeIcon.icns
+.com.apple.timemachine.donotpresent
+.AppleDB
+.AppleDesktop
+Network Trash Folder
+Temporary Items
+.apdisk

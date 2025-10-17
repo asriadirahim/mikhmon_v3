@@ -104,6 +104,7 @@ if (!isset($_SESSION["mikhmon"])) {
   $ppp = $_GET['ppp'];
   $pppsecret = $_GET['ppp-secret'];
   $pppprofile = $_GET['ppp-profile'];
+  $billing = $_GET['billing'];
   $secretbyname = $_GET['ppp-secret'];
   $enablesecr = $_GET['enable-pppsecret'];
   $disablesecr = $_GET['disable-pppsecret'];
@@ -121,6 +122,7 @@ if (!isset($_SESSION["mikhmon"])) {
 
   $pagehotspot = array('users','hosts','ipbinding','cookies','log','dhcp-leases');
   $pageppp = array('secrets','profiles','active',);
+  $pagebilling = array('customers','invoices','whatsapp-logs');
   $pagereport = array('userlog','selling');
 
   include_once('./include/headhtml.php');
@@ -494,6 +496,61 @@ elseif ($report == "export") {
     include_once('./process/removepactive.php');
   }
 
+// billing - customers
+  elseif ($billing == "customers") {
+    include_once('./billing/customers_module.php');
+  }
+
+// billing - invoices  
+  elseif ($billing == "invoices") {
+    include_once('./billing/invoices_module.php');
+  }
+
+// billing - add invoice
+  elseif ($billing == "addinvoice") {
+    include_once('./billing/addinvoice.php');
+  }
+
+// billing - record payment
+  elseif ($billing == "recordpayment") {
+    include_once('./billing/recordpayment.php');
+  }
+
+// billing - view invoice
+  elseif ($billing == "viewinvoice") {
+    include_once('./billing/viewinvoice.php');
+  }
+
+// billing - whatsapp logs
+  elseif ($billing == "whatsapp-logs") {
+    include_once('./billing/whatsapp_logs_module.php');
+  }
+
+// billing - add customer
+  elseif ($billing == "addcustomer") {
+    include_once('./billing/addcustomer.php');
+  }
+
+// billing - edit customer
+  elseif ($billing == "editcustomer") {
+    include_once('./billing/editcustomer.php');
+  }
+
+// billing - delete customer
+  elseif ($billing == "deletecustomer") {
+    include_once('./billing/deletecustomer.php');
+  }
+
+// billing - send test WhatsApp message
+  elseif ($billing == "sendtestmessage") {
+    include_once('./billing/sendtestmessage.php');
+  }
+
+// billing - clear WhatsApp logs
+  elseif ($billing == "clearwhatsapplogs") {
+    include_once('./billing/clearwhatsapplogs.php');
+  }
+
 // sys scheduler
   elseif ($sys == "scheduler") {
     include_once('./system/scheduler.php');
@@ -606,6 +663,21 @@ $(document).ready(function(){
   });
 });
 
+</script>
+';
+} elseif (in_array($billing, $pagebilling)) {
+echo '
+<script src="js/modal-system.js"></script>
+<script>
+$(document).ready(function(){
+  makeAllSortable();
+  $("#filterTable").on("keyup", function() {
+    var value = $(this).val().toLowerCase();
+    $("#dataTable tbody tr").filter(function() {
+      $(this).toggle($(this).text().toLowerCase().indexOf(value) > -1)
+    });
+  });
+});
 </script>
 ';
 }

@@ -113,6 +113,21 @@ if (!isset($_SESSION["mikhmon"])) {
     $spactive = "active";
     $mpage = $_ppp_active;
     $pppmenu = "menu-open";
+  } elseif ($billing == "customers") {
+    $sbilling = "active";
+    $scustomers = "active";
+    $mpage = "Customer Management";
+    $billmenu = "menu-open";
+  } elseif ($billing == "invoices") {
+    $sbilling = "active";
+    $sinvoices = "active";
+    $mpage = "Invoice Management";
+    $billmenu = "menu-open";
+  } elseif ($billing == "whatsapp-logs") {
+    $sbilling = "active";
+    $swhatsapplogs = "active";
+    $mpage = "WhatsApp Logs";
+    $billmenu = "menu-open";
   } elseif ($sys == "scheduler" || $enablesch != "" || $disablesch != "" || $removesch != "") {
     $sysmenu = "active";
     $ssch = "active";
@@ -353,6 +368,15 @@ include('./info.php');
   <a href="./?hotspot=dhcp-leases&session=<?= $session; ?>" class="menu <?= $slease; ?>"><i class=" fa fa-sitemap"></i> <?= $_dhcp_leases ?></a>
   <!--traffic monitor-->
   <a href="./?interface=traffic-monitor&session=<?= $session; ?>" class="menu <?= $strafficmonitor; ?>"><i class=" fa fa-area-chart"></i> <?= $_traffic_monitor ?></a>
+  <!--billing-->
+  <div class="dropdown-btn <?= $sbilling; ?>"><i class="fa fa-credit-card"></i> Billing & WhatsApp
+    <i class="fa fa-caret-down"></i>
+  </div>
+  <div class="dropdown-container <?= $billmenu; ?>">
+    <a href="./?billing=customers&session=<?= $session; ?>" class="<?= $scustomers; ?>"> &nbsp;&nbsp;&nbsp;<i class="fa fa-users "></i> Customer </a>
+    <a href="./?billing=invoices&session=<?= $session; ?>" class="<?= $sinvoices; ?>"> &nbsp;&nbsp;&nbsp;<i class="fa fa-file-invoice "></i> Invoice Management </a>
+    <a href="./?billing=whatsapp-logs&session=<?= $session; ?>" class="<?= $swhatsapplogs; ?>"> &nbsp;&nbsp;&nbsp;<i class="fa fa-whatsapp "></i> WhatsApp Logs </a>
+  </div>
   <!--report-->
   <a href="./?report=selling&idbl=<?= strtolower(date("M")) . date("Y"); ?>&session=<?= $session; ?>" class="menu <?= $sselling; ?>"><i class="nav-icon fa fa-money"></i> <?= $_report ?></a>
   <!--settings-->

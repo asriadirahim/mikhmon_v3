@@ -245,3 +245,61 @@ function autoRefreshPage(url, interval = 5000) {
     }, interval);
   }
 }
+
+// Billing Module Functions
+// Record Payment Modal
+function recordPayment(invoiceId, maxAmount, invoiceNumber) {
+    document.getElementById('payment_invoice_id').value = invoiceId;
+    document.getElementById('payment_invoice_number').value = invoiceNumber;
+    document.getElementById('payment_amount').value = maxAmount;
+    document.getElementById('payment_amount').setAttribute('max', maxAmount);
+    
+    $('#recordPaymentModal').modal('show');
+}
+
+// Show Invoice Details Modal
+function viewInvoice(invoiceId) {
+    if (typeof window.invoicesData !== 'undefined' && typeof window.customersData !== 'undefined') {
+        var invoices = window.invoicesData;
+        var customers = window.customersData;
+        
+        var invoice = invoices.find(function(inv) { return inv.id === invoiceId; });
+        var customer = customers.find(function(c) { return c.id === invoice.customer_id; });
+        
+        if (invoice && customer) {
+            var balance = invoice.amount - invoice.paid_amount;
+            var statusClass = (invoice.status === 'paid') ? 'success' : (invoice.status === 'partial' ? 'warning' : 'danger');
+            
+            var html = '<div class="row">' +
+                       '<div class="col-sm-6"><strong>Invoice #:</strong> ' + invoice.invoice_number + '</div>' +
+                       '<div class="col-sm-6"><strong>Status:</strong> <span class="badge badge-' + statusClass + '">' +
+                       invoice.status.charAt(0).toUpperCase() + invoice.status.slice(1) + '</span></div>' +
+                       '</div><hr>' +
+                       '<div class="row">' +
+                       '<div class="col-sm-6"><strong>Customer:</strong> ' + customer.name + '</div>' +
+                       '<div class="col-sm-6"><strong>Email:</strong> ' + (customer.email || 'N/A') + '</div>' +
+                       '</div><hr>' +
+                       '<div class="row">' +
+                       '<div class="col-sm-6"><strong>Phone:</strong> ' + (customer.phone || 'N/A') + '</div>' +
+                       '<div class="col-sm-6"><strong>Address:</strong> ' + (customer.address || 'N/A') + '</div>' +
+                       '</div><hr>' +
+                       '<div class="row">' +
+                       '<div class="col-sm-6"><strong>Amount:</strong> $' + parseFloat(invoice.amount).toFixed(2) + '</div>' +
+                       '<div class="col-sm-6"><strong>Paid:</strong> $' + parseFloat(invoice.paid_amount).toFixed(2) + '</div>' +
+                       '</div><hr>' +
+                       '<div class="row">' +
+                       '<div class="col-sm-6"><strong>Balance:</strong> $' + balance.toFixed(2) + '</div>' +
+                       '<div class="col-sm-6"><strong>Due Date:</strong> ' + invoice.due_date + '</div>' +
+                       '</div><hr>' +
+                       '<div class="row">' +
+                       '<div class="col-sm-12"><strong>Description:</strong><br>' + (invoice.description || 'No description') + '</div>' +
+                       '</div>';
+            
+            document.getElementById('invoice_details').innerHTML = html;
+            $('#viewInvoiceModal').modal('show');
+        }
+    }
+}
+
+// Note: Customer management now uses separate pages instead of modals
+// Functions editCustomer and deleteCustomer have been removed as they are no longer needed

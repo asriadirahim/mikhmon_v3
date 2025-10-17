@@ -1,0 +1,14 @@
+[
+    {
+        "id": "68f1b615eb4fe9995",
+        "customer_id": "68f1b615c74467440",
+        "invoice_number": "INV-202510-1862",
+        "amount": 100000,
+        "due_date": "2025-10-24",
+        "period_month": "10",
+        "period_year": "2025",
+        "status": "pending",
+        "created_at": "2025-10-17 03:20:53",
+        "paid_at": null
+    }
+]
